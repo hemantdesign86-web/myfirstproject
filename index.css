@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg:#0A0A0B;
+  --surface:#141416;
+  --surface-2:#1C1C20;
+  --line:#27272A;
+  --text:#FAFAFA;
+  --muted:#A1A1AA;
+  --muted-2:#71717A;
+  --accent:#A855F7;
+  --pink:#EC4899;
+  --orange:#FB923C;
+  --good:#22C55E;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#0A0A0B;
+    --surface:#141416;
+    --surface-2:#1C1C20;
+    --line:#27272A;
+    --text:#FAFAFA;
+    --muted:#A1A1AA;
+    --muted-2:#71717A;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.grad{background:linear-gradient(92deg,#A855F7 0%,#EC4899 48%,#FB923C 100%)}
+.grad-text{background:linear-gradient(92deg,#C084FC,#F472B6,#FB923C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px}
+.chip{border:1px solid var(--line);border-radius:999px}
+input[type=range]{accent-color:#EC4899;width:100%}
+input,textarea{outline:none}
+input:focus,textarea:focus{border-color:#EC4899!important;box-shadow:0 0 0 3px rgba(236,72,153,.18)}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes captionSlide{0%,100%{transform:translateY(0);opacity:.95}50%{transform:translateY(-2px);opacity:1}}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
+.caption-anim{animation:captionSlide 2.2s ease-in-out infinite}
+.floaty{animation:floaty 3s ease-in-out infinite}
+.shimmer{animation:shimmer 1.4s linear infinite}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#2e2e33;border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
